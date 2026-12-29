@@ -109,6 +109,8 @@ The system is based on an image built from the Taishan Pi SDK: <https://github.c
 
 So it needs the Ubuntu 22.04 ARM64 image I rebuilt myself. The main changes are retuned CPU, GPU, NPU and DDR frequencies, plus a virtual serial port and the CH340 serial driver.
 
+System image (Baidu Netdisk, extraction code `j8cf`): [update-tspi-rk3566-user-v10-ext39-panfrost-linux-ubuntu--20261228-215508.img](https://pan.baidu.com/s/1_0C4X6nbCErs_cd2vz2OqA?pwd=j8cf)
+
 Both the username and the password are `neons`.
 
 ```sh

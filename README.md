@@ -111,6 +111,8 @@ LabDesk-OpenSource/
 
 所以需要用我自己重新编译的 Ubuntu 22.04 ARM64镜像，主要是重新调整了CPU GPU NPU DDR频率,同时加了虚拟串口和CH340的串口驱动。
 
+系统镜像（百度网盘，提取码 `j8cf`）：[update-tspi-rk3566-user-v10-ext39-panfrost-linux-ubuntu--20261228-215508.img](https://pan.baidu.com/s/1_0C4X6nbCErs_cd2vz2OqA?pwd=j8cf)
+
 用户名和密码都是neons
 
 ```sh
