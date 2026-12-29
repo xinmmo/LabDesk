@@ -1,0 +1,234 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabDesk · 元器件</title>
+<link rel="icon" href="/favicon.ico?v=1" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/labdesk.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<style>
+:root{--background:#081625;--text:#f0f7ff;--secondary:#a0b8ce;--accent:#61edcd;--onAccent:#082f32;--card:#10253e;--border:#26405a;--pressed:#72afff;color-scheme:dark}
+*{box-sizing:border-box}
+body{max-width:1150px;margin:auto;padding:22px 24px 60px;color:var(--text);background:var(--background);font:16px system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:var(--scene,none) center/cover;opacity:.65;pointer-events:none}
+button,input,select{min-height:44px;max-width:100%;border:1px solid var(--border);border-radius:11px;padding:10px 14px;background:var(--card);color:inherit;font:inherit;cursor:pointer;min-width:0}
+input{cursor:text;width:100%;background:var(--background)}
+input::placeholder{color:var(--secondary)}
+button:hover,select:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+button:active:not(:disabled){background:var(--pressed);color:var(--onAccent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.go,button.chosen{background:var(--accent);color:var(--onAccent);border-color:transparent;font-weight:650}
+header,.row,.bar,.pager,.drawer,.item{display:flex;align-items:center;gap:10px}
+header,.bar,.drawer,.item{justify-content:space-between}
+header{margin:0 0 22px}header h2{margin:0;font-size:22px}
+header b{letter-spacing:-1px;font-size:26px;margin-right:15px}b,a,.warn{color:var(--accent)}
+.row,.bar{flex-wrap:wrap}.row input{flex:1;min-width:160px}
+section,aside{padding:20px;border-radius:20px;border:1px solid var(--border);background:var(--card);box-shadow:0 8px 38px #0000000d}
+main>section{margin-top:16px}section h2{margin-top:0}
+small,p,label,#count{color:var(--secondary);line-height:1.6}
+label{display:block;margin-top:12px}label input{display:block;margin:5px 0 10px;color:var(--text)}
+img{width:140px;border-radius:14px}
+.brand{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}
+.brand img{width:34px;height:34px;border-radius:0}
+.locked .brand{font-size:21px;letter-spacing:-.6px}
+header h2{display:flex;align-items:center;flex-wrap:wrap}
+#logout{flex-shrink:0}
+#pack button,#bins button{margin:0 6px 6px 0;font-size:14px}
+#media{margin-top:12px}
+#msg{display:none;position:sticky;top:8px;background:var(--text);color:var(--background);padding:12px;border-radius:12px;z-index:3}
+body.locked{max-width:466px;padding-top:clamp(24px,13vh,144px)}
+.locked header{display:none}.locked section{padding:clamp(22px,5vw,34px)}
+.locked h2{font-size:28px;margin:10px 0}.locked p{font-size:15px;margin:0 0 22px}
+.locked .go{width:100%;margin-top:22px;min-height:50px}
+#days{width:90px}#remember{accent-color:var(--accent);width:18px;height:18px;min-height:0;margin:0}
+.remember{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.library{display:grid;grid-template-columns:214px minmax(0,1fr);gap:18px;align-items:start}
+aside{padding:14px}@media(min-width:751px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}summary{font-weight:bold;cursor:pointer;padding:5px 8px 14px}
+.drawer{width:100%;border-color:transparent;padding:8px 12px;font-weight:550;font-variant-numeric:tabular-nums}
+.drawer span{font-size:13px;opacity:.8}
+#search{flex:1;min-width:200px}
+#search input{background:var(--background)}
+.toolbar{margin-bottom:18px}
+.bar h3{margin:0;font-size:20px}
+#count{font-size:14px;margin-left:auto}#quick{font-size:14px;padding:6px 8px;min-height:38px}
+#list{margin-top:14px}
+.item{width:100%;text-align:left;border-width:0 0 1px;border-radius:0;padding:13px 6px;gap:14px}
+.item:hover{background:var(--background)}
+.item span{min-width:0;flex:1}.item b{max-width:28%;text-align:right}
+.item strong{font-weight:600}.item small{display:block;font-size:14px;margin-top:3px}
+.pager{justify-content:center;margin-top:18px;gap:8px}
+.pager:empty{display:none}.pager button,.pager select{padding:8px 12px}
+.empty{text-align:center;padding:38px 0}
+@media(max-width:750px){
+body{padding:16px 12px 36px}.library{grid-template-columns:minmax(0,1fr);gap:12px}
+header{margin-bottom:15px}header h2{font-size:18px}header b{font-size:21px;margin-right:10px}
+header .brand{gap:6px}header .brand img{width:28px;height:28px}
+section,aside{padding:13px;border-radius:15px}
+summary{padding:4px}#drawers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:10px}
+.drawer{padding:8px 6px;gap:3px;font-size:14px}
+.toolbar{gap:6px;margin-bottom:12px}.toolbar button{padding:10px 8px;font-size:14px;flex:1;white-space:nowrap}
+#search{flex-basis:100%;order:5}.item{font-size:15px}.item small{font-size:13px}
+.pager button,.pager select{padding:8px;font-size:14px}
+}
+button.danger{background:#bf3545;color:white;border-color:transparent;margin-inline-start:10px}
+button.danger:hover{background:#a22435}
+</style>
+<body class="locked">
+<header><h2><b class="brand"><img src="/labdesk.png" alt="">LabDesk</b><span>元器件库</span></h2><button id="logout" onclick="signOut()">退出登录</button></header>
+<div role="alert" id="msg"></div><main id="app"></main>
+<script src="/jsQR.js"></script><script>
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),draw=s=>{$('app').innerHTML=s;$('msg').style.display='none';scrollTo(0,0)}
+let items=[],packs=[],draft,busy=false,locs=[],page=1,query='',drawer='',signed=false
+const size=20
+sessionStorage.removeItem('lab')
+function error(e){$('msg').textContent=e.message||e;$('msg').style.display='block'}
+onunhandledrejection=e=>error(e.reason)
+async function api(path,data={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(path=='asset'&&r.ok)return URL.createObjectURL(await r.blob())
+ const v=await r.json()
+ if(!r.ok){if(r.status===403&&path!=='login')login();throw Error(v.error||'暂无缓存')}
+ return v
+}
+async function syncStyle(){
+ const r=await fetch('/theme',{cache:'no-store'})
+ if(!r.ok)throw Error('无法连接开发板')
+ const v=await r.json(),root=document.documentElement
+ for(const [key,color] of Object.entries(v.colors))root.style.setProperty('--'+key,color)
+ root.style.colorScheme=parseInt(v.colors.background.slice(1,3),16)>145?'light':'dark'
+ if(v.authenticated){const bg='url("/scene.png?v='+v.version+'")';if(root.style.getPropertyValue('--scene')!==bg)root.style.setProperty('--scene',bg)}
+ else if(signed)login()
+ return v.authenticated
+}
+function login(){
+ signed=false;items=[];draft=null;drawer='';page=1;query=''
+ document.documentElement.style.removeProperty('--scene')
+ document.body.classList.add('locked')
+ draw(`<section><b class="brand"><img src="/labdesk.png" alt="">LabDesk</b><h2>元器件管理</h2><p>在开发板「设置」中查看或修改网页访问码。</p>
+ <form id="access"><input type="password" inputmode="numeric" pattern="[0-9]{4,12}" maxlength="12" id="key" aria-label="网页访问码" placeholder="输入数字访问码" autocomplete="current-password" required>
+ <label class="remember"><input id="remember" type="checkbox" checked>记住此浏览器<input id="days" aria-label="记住天数" type="number" min="1" max="365" value="30" required>天</label>
+ <small id="policy">可选 1–365 天，共用设备请取消勾选。</small>
+ <button class="go" type="submit">进入元器件库</button></form></section>`)
+ $('remember').onchange=()=>{$('days').disabled=!$('remember').checked;$('policy').textContent=$('remember').checked?'可选 1–365 天，共用设备请取消勾选。':'仅本次浏览器会话有效，最长 24 小时。'}
+ $('access').onsubmit=async e=>{
+  e.preventDefault()
+  await api('login',{code:$('key').value,days:$('remember').checked?Number($('days').value):0})
+  await syncStyle();await home()
+ }
+}
+async function signOut(){await api('logout');login()}
+async function home(){
+ const r=await api('items')
+ signed=true;items=r.items;packs=r.pack
+ locs=[...new Set(items.map(i=>i.loc))].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}))
+ if(!locs.includes(drawer))drawer=''
+ document.body.classList.remove('locked')
+ draw(`<div class="row toolbar">
+ <button class="go" onclick="entryForm({loc:drawer})">＋ 自定义入库</button>
+ <button onclick="$('photo').click()">拍照扫码</button>
+ <input hidden type="file" id="photo" accept="image/*" capture="environment" onchange="photoScan(this.files[0])">
+ <button onclick="manual()">粘贴码文</button>
+ <div id="search"><input type="search" id="q" placeholder="搜索型号、封装、料号或库位" aria-label="搜索元器件"></div></div>
+ <div class="library"><aside><details id="shelf"><summary id="shelfTitle"></summary><div id="drawers"></div></details></aside>
+ <section id="results"><div class="bar"><h3 id="where"></h3><span id="count"></span><select hidden id="quick" aria-label="选择页码" onchange="turn(Number(this.value))"></select></div><div id="list"></div><nav class="pager" id="pages" aria-label="分页"></nav></section></div>`)
+ $('shelf').open=innerWidth>750
+ $('q').value=query
+ $('q').oninput=e=>{page=1;query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(filter,180)}
+ const counts=new Map()
+ for(const i of items)counts.set(i.loc,(counts.get(i.loc)||0)+1)
+ for(const loc of ['',...locs]){
+  const b=document.createElement('button')
+  b.className='drawer';b.dataset.loc=loc
+  b.innerHTML=esc(loc||'全部库位')+'<span>'+(loc?counts.get(loc):items.length)+'</span>'
+  b.onclick=()=>{drawer=loc;page=1;query='';$('q').value='';if(innerWidth<=750)$('shelf').open=false;filter();scrollTo(0,0)}
+  $('drawers').append(b)
+ }
+ filter()
+}
+function turn(n){page=n;filter();$('results').scrollIntoView({block:'start'})}
+let searchTimer, searchVersion=0
+async function filter(){
+ const version=++searchVersion,term=query.trim()
+ const result=term?await api('search',{q:term}):{items}
+ if(version!==searchVersion||term!==query.trim()||!$('where'))return
+ const r=result.items.filter(i=>!drawer||i.loc===drawer)
+ const total=Math.max(1,Math.ceil(r.length/size))
+ page=Math.min(total,Math.max(1,page))
+ const first=(page-1)*size
+ $('shelfTitle').textContent='抽屉编号 · '+(drawer||locs.length+' 个')
+ document.querySelectorAll('.drawer').forEach(b=>b.classList.toggle('chosen',b.dataset.loc===drawer))
+ $('where').textContent=(drawer?'抽屉 '+drawer:'全部元器件')+(result.note?' · '+result.note:'')
+ $('count').textContent=r.length?(first+1)+'–'+Math.min(first+size,r.length)+' / '+r.length+' 条':'0 条'
+ $('list').innerHTML=r.slice(first,first+size).map(i=>`<button class="item" onclick="detail(${i.id})"><span><strong>${esc(i.name)}</strong><small>${esc([i.pkg,i.pc,'最近入库 '+(i.qty??'—')].filter(Boolean).join(' · '))}</small></span><b>${esc(i.loc)}　›</b></button>`).join('')||'<p class="empty">没有匹配的元器件，请尝试其他关键词。</p>'
+ $('pages').innerHTML=total<=1?'':`<button id="prev" onclick="turn(page-1)" ${page===1?'disabled':''}>上一页</button>
+ <select id="jump" aria-label="跳转页码" onchange="turn(Number(this.value))">${Array.from({length:total},(_,i)=>'<option value="'+(i+1)+'" '+(page===i+1?'selected':'')+'>第 '+(i+1)+' / '+total+' 页</option>').join('')}</select>
+ <button id="next" onclick="turn(page+1)" ${page===total?'disabled':''}>下一页</button>`
+ $('quick').hidden=total<=1
+ $('quick').innerHTML=total>1?$('jump').innerHTML:''
+}
+async function manual(){let s=prompt('粘贴立创标签内容或输入 C 编号');if(s)await entryForm({raw:s})}
+async function photoScan(file){
+ if(!file)return
+ let img=await createImageBitmap(file),canvas=document.createElement('canvas'),c=canvas.getContext('2d')
+ for(let w of [1600,960,2200]){canvas.width=Math.min(w,img.width);canvas.height=Math.round(canvas.width*img.height/img.width);c.drawImage(img,0,0,canvas.width,canvas.height);let qr=jsQR(c.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);if(qr)return entryForm({raw:qr.data})}
+ error('未识别二维码，请靠近、对焦后重拍或粘贴码文');$('photo').value=''
+}
+const back='<button onclick="home()">‹ 返回元器件库</button>'
+async function detail(id){
+ let i=await api('detail',{id});let m=i.meta
+ draw(back+'<section><h2>'+esc(i.name)+'</h2><p>'+esc([i.pkg,i.pc,i.loc].filter(Boolean).join(' · '))+'</p><button class=go id=add>追加入库</button> <div id=media class=row></div><p>'+esc(m.name)+' '+esc(m.spec)+'</p><small>'+esc(m.status)+'</small><p></p>'+(i.pc?'<button onclick="api(\'fetch\',{pc:\''+i.pc+'\',force:true});this.textContent=\'已请求，请稍后重新打开\'">更新资料</button>':'')+'<h3>入库记录</h3>'+i.history.map(h=>'<p>'+esc(h.dt+'　'+h.loc+'　'+(h.qty??'—')+'　'+h.ord)+'</p>').join('')+(i.source?'<small>旧表第 '+i.source+' 行</small>':'')+'</section>')
+ $('add').onclick=()=>entryForm({name:i.name,pc:i.pc,loc:i.loc,pkg:i.pkg,id:i.id})
+ const remove=document.createElement('button')
+ remove.className='danger'
+ remove.textContent='删除元器件'
+ $('add').after(remove)
+ remove.onclick=async()=>{
+  const count=i.history.length
+  if(!confirm(`删除「${i.name}」？\n${[i.pc,i.pkg,'当前库位 '+i.loc].filter(Boolean).join(' · ')}\n一并删除全部 ${count} 条入库记录，无法撤销。`))return
+  remove.disabled=true
+  try{await api('delete-part',{id:i.id,count});await home()}
+  finally{remove.disabled=false}
+ }
+ const el=$('media')
+ if(i.pc){
+  const link=document.createElement('button')
+  link.textContent='粘贴商城商品链接'
+  link.onclick=async()=>{
+   const url=prompt('粘贴 '+i.pc+' 的国内立创商城商品页链接。核对编号后将保存链接并更新资料。')
+   if(!url?.trim())return
+   link.disabled=true
+   link.textContent='正在核对编号并下载资料…'
+   try{
+    await api('link-part',{id:i.id,pc:i.pc,url:url.trim()})
+    if(el.isConnected)await detail(i.id)
+   }finally{link.disabled=false;link.textContent='粘贴商城商品链接'}
+  }
+  el.before(link)
+ }
+ if(i.pc&&m.product)el.insertAdjacentHTML('beforeend','<a target=_blank rel=noreferrer href="'+esc(m.product)+'">立创商城商品资料</a>')
+ for(let kind of ['img','pdf'])if(m[kind]){
+ try{let u=await api('asset',{pc:i.pc,kind});el.insertAdjacentHTML('beforeend',kind=='img'?'<img src="'+u+'">':'<a target=_blank href="'+u+'">打开数据手册</a>')}catch{if(kind=='pdf'&&m.pdf.startsWith('https://'))el.insertAdjacentHTML('beforeend','<a rel=noreferrer href="'+esc(m.pdf)+'" target=_blank>在线数据手册</a>')}
+ }}
+const fields={name:'名称 / 型号 *',pkg:'封装或类型 · 可手填',loc:'抽屉 / 库位 *',qty:'入库数量',pc:'立创编号（可选）',ord:'订单号（可选）'}
+function read(){for(let k in fields)draft[k]=$(k).value.trim()}
+async function entryForm(obj){
+ let d=draft=await api('prepare',obj)
+ draw(back+'<section><h2>'+(d.id?'追加入库':'新建档案')+'</h2>'+(d.prior.length?'<p class=warn>可能重复扫码，上次登记于 '+esc(d.prior[0].dt)+'</p>':'')+Object.entries(fields).map(([k,v])=>'<label>'+v+'<input maxlength=150 id='+k+' value="'+esc(d[k])+'"></label>'+(k=='pkg'?'<div id=pack></div>':k=='loc'?'<div id=bins></div>':k=='pc'?'<button onclick="read();entryForm(draft)">按料号匹配</button>':'')).join('')+'<p id=candidates></p><button class=go onclick="commit()">确认入库</button></section>')
+ for(let [id,k,l] of [['pack','pkg',packs],['bins','loc',locs]])for(let s of l){let b=document.createElement('button');b.textContent=s;b.onclick=()=>$(k).value=s;$(id).append(b)}
+ if(d.pc&&!d.id){
+if(!d.pkg){api('fetch',{pc:d.pc}).catch(()=>{});let tries=0
+ const timer=setInterval(async()=>{if(draft!==d||!$('pkg')||++tries>8){clearInterval(timer);return}
+ try{let v=await api('prepare',{pc:d.pc});if(draft!==d||!$('pkg'))return
+ if(!$('pkg').value&&v.pkg)$('pkg').value=v.pkg
+ if(!$('name').value&&v.name)$('name').value=v.name
+ if(v.pkg)clearInterval(timer)}catch{clearInterval(timer)}},1500)}
+ let found=items.filter(i=>!i.pc&&i.name.toLowerCase()===d.name.toLowerCase())
+ for(let i of found){let b=document.createElement('button');b.textContent='关联旧档案 '+i.name+' '+i.loc;b.onclick=()=>{read();entryForm({...draft,id:i.id,loc:i.loc,pkg:i.pkg})};$('candidates').append(b)}
+ }}
+async function commit(){
+ if(busy)return;read()
+ if(draft.prior.length){if(!confirm('该标签已登记。确认是另一袋？'))return;draft.confirmed=draft.prior[0].id}
+ busy=true;try{let r=await api('save',draft);await detail(r.id)}finally{busy=false}}
+async function start(){
+ if(await syncStyle())await home();else login()
+ setInterval(()=>{if(!document.hidden)syncStyle().catch(()=>{})},5000)
+}
+start()
+</script></html>

@@ -1,0 +1,7 @@
+[Unit]
+Description=LabDesk web proxy
+# 由 labdesk-web.socket 触发：把 80 端口的请求转发给 Board 服务监听的 8765。
+[Service]
+ExecStart=/lib/systemd/systemd-socket-proxyd 127.0.0.1:8765
+DynamicUser=yes
+NoNewPrivileges=true

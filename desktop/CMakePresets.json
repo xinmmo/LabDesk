@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  // 换机器时把 environment 和 cacheVariables 中的 Qt、MinGW、Ninja 路径
+  // 改成你的实际安装位置，或在命令行用 -D 覆盖。
+  "configurePresets": [{
+    "name":"qt-mingw",
+    "generator":"Ninja",
+    "binaryDir":"${sourceDir}/build",
+    "environment":{"PATH":"D:/Qt/6.8.3/mingw_64/bin;D:/Qt/Tools/mingw1310_64/bin;D:/Qt/Tools/Ninja;$penv{PATH}"},
+    "cacheVariables":{
+      "CMAKE_BUILD_TYPE":"Release",
+      "CMAKE_CXX_COMPILER":"D:/Qt/Tools/mingw1310_64/bin/g++.exe",
+      "CMAKE_MAKE_PROGRAM":"D:/Qt/Tools/Ninja/ninja.exe"
+    }
+  }],
+  "buildPresets":[{"name":"qt-mingw","configurePreset":"qt-mingw"}]
+}

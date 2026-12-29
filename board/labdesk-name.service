@@ -1,0 +1,19 @@
+[Unit]
+Description=LabDesk LAN name
+# 通过 Avahi 固定发布 labdesk.local -> 本机局域网 IP。
+# 部署前请把 User 和 IP 改成实际值。
+After=avahi-daemon.service network-online.target
+Wants=avahi-daemon.service network-online.target
+
+[Service]
+User=labdesk
+ExecStart=/usr/bin/avahi-publish -a -R -f labdesk.local 192.168.1.100
+ExecStartPost=/usr/bin/sleep 3
+ExecStartPost=/usr/bin/avahi-resolve -4 -n labdesk.local
+TimeoutStartSec=15
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

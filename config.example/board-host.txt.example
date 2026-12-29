@@ -1,0 +1,3 @@
+# 板端地址，每行配置文件只填一个地址。
+# 板端发布 mDNS 名称时填 labdesk.local，否则填板端 IP。
+labdesk.local

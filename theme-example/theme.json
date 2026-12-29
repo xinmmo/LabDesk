@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "深海微光",
+  "background": "background.png",
+  "clock": "mono",
+  "colors": {
+    "background": "#071727",
+    "text": "#EFF8FF",
+    "secondary": "#B2C9DC",
+    "accent": "#63EAD2",
+    "onAccent": "#062833",
+    "card": "#112C41",
+    "border": "#30506A",
+    "pressed": "#86BFFF"
+  }
+}

@@ -1,0 +1,11 @@
+# LabDesk 桌面启动项，由 service.py 复制到 ~/.config/autostart/ 实现登录自启。
+# install.sh 会按实际安装目录重写 Exec 行；手动部署时请改成你的路径。
+[Desktop Entry]
+Type=Application
+Name=LabDesk
+Name[zh_CN]=LabDesk 电子实验室
+Exec=/home/labdesk/LabDesk/start.sh
+Icon=applications-science
+Terminal=false
+Categories=Utility;
+X-GNOME-Autostart-enabled=true

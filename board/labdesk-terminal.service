@@ -1,0 +1,9 @@
+[Unit]
+Description=LabDesk confirmed developer access
+[Service]
+ExecStart=/usr/bin/python3 %h/LabDesk/ide_access.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+[Install]
+WantedBy=default.target

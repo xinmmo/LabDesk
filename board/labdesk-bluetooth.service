@@ -1,0 +1,23 @@
+[Unit]
+Description=LabDesk BCM4345C5 UART controller (RK3566)
+# 仅在未发现 hci0 且板载蓝牙固件/串口存在时，加载 BCM4345C5 蓝牙控制器。
+ConditionPathExists=!/sys/class/bluetooth/hci0
+ConditionPathExists=/dev/ttyS1
+ConditionPathExists=/vendor/etc/firmware/BCM4345C5.hcd
+After=wifibt-init.service bluetooth.service
+StartLimitIntervalSec=180
+StartLimitBurst=2
+
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/rfkill unblock bluetooth
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=/usr/bin/brcm_patchram_plus1 --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /vendor/etc/firmware/ /dev/ttyS1
+ExecStartPost=/usr/bin/sleep 3
+ExecStartPost=/usr/bin/btmgmt -i hci0 connectable on
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

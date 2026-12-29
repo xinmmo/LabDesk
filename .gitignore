@@ -1,0 +1,36 @@
+# 本地配置与凭据（模板见 config.example/）
+/config/
+*.key
+*.db
+*.db-wal
+*.db-shm
+seed.json
+studio/keys/
+
+# 构建产物
+**/build/
+**/build*/
+**/cmake-build-*/
+**/dist/
+**/.idea/
+**/.vscode/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# 运行时与本机数据
+/runtime/
+/outputs/
+/previous/
+/work/
+/tmp/
+**/data/
+*.log
+
+# 本地语音模型（体积大，从 ModelScope 等来源单独下载）
+/voice/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+*.swp

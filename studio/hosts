@@ -1,0 +1,4 @@
+# 板端 SSH 主机公钥（只填 .pub 的前两列），格式：
+# labdesk-rk ssh-ed25519 <BASE64_PUBLIC_KEY>
+# 从板端读取：cat /etc/ssh/ssh_host_ed25519_key.pub
+# 首次连接前必须填写，Studio 会固定校验这块板的主机公钥。
